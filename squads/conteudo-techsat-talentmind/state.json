@@ -1,0 +1,30 @@
+{
+  "squad": "conteudo-techsat-talentmind",
+  "status": "running",
+  "step": { "current": 10, "total": 14, "label": "step-10-davi-digital-visuals-v3" },
+  "agents": [
+    { "id": "raul-radar", "name": "Raul Radar", "icon": "📰", "status": "done", "desk": { "col": 1, "row": 1 } },
+    { "id": "leandro-links", "name": "Leandro Links", "icon": "💼", "status": "done", "desk": { "col": 2, "row": 1 } },
+    { "id": "isabela-impacto", "name": "Isabela Impacto", "icon": "📸", "status": "done", "desk": { "col": 3, "row": 1 } },
+    { "id": "melissa-mensagem", "name": "Melissa Mensagem", "icon": "📱", "status": "idle", "desk": { "col": 1, "row": 2 } },
+    { "id": "davi-digital", "name": "Davi Digital", "icon": "🎨", "status": "working", "desk": { "col": 2, "row": 2 } },
+    { "id": "cintia-criterio", "name": "Cíntia Critério", "icon": "✅", "status": "idle", "desk": { "col": 3, "row": 2 } },
+    { "id": "paulo-palco", "name": "Paulo Palco", "icon": "🚀", "status": "idle", "desk": { "col": 1, "row": 3 } }
+  ],
+  "handoff": {
+    "from": "checkpoint-approve-visuals",
+    "to": "davi-digital",
+    "message": "Aguardando reset de quota Canva (24h). Slides 2, 3 e 4 precisam ser regenerados com padrão cinematic full-bleed igual ao Slide 1 aprovado. Referências visuais confirmadas: (1) mulher full-bleed centrada + caixa texto branca terço inferior + logo cyan TL + glitch corners + botão SAIBA MAIS; (2) close-up extremo olhos + texto cyan direto sobre overlay escuro. Asset hero: MAHJak2HOK0. Slide 1 aprovado: DAHJaiP3LUE.",
+    "completedAt": "2026-05-08T11:20:00Z"
+  },
+  "pause": {
+    "reason": "Canva AI generation quota reached",
+    "resumeAfter": "2026-05-14T00:00:00Z",
+    "pendingSlides": ["slide-2", "slide-3", "slide-4"],
+    "referenceSlide": "DAHJaiP3LUE",
+    "heroAsset": "MAHJak2HOK0",
+    "visualPattern": "cinematic full-bleed portrait + white text box lower third (slide 2) / extreme eye close-up + cyan text overlay (slide 4) / icon HUD dark tech no person (slide 3)"
+  },
+  "startedAt": "2026-05-07T20:22:55Z",
+  "updatedAt": "2026-05-13T00:00:00Z"
+}

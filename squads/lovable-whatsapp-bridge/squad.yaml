@@ -1,0 +1,30 @@
+name: "Lovable ↔ WhatsApp Bridge"
+code: "lovable-whatsapp-bridge"
+description: "Automação bidirecional entre app Lovable (Supabase) e WhatsApp — lê, transforma e envia dados entre as duas plataformas via API"
+icon: "🔄"
+version: "1.0.0"
+created: "2026-06-02"
+
+agents:
+  - id: fabio-fluxo
+    file: agents/squads/lovable-whatsapp-bridge/fabio-fluxo.agent.md
+  - id: vera-validadora
+    file: agents/squads/lovable-whatsapp-bridge/vera-validadora.agent.md
+
+pipeline:
+  file: ./pipeline/pipeline.yaml
+
+skills:
+  - web_search
+  - web_fetch
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+
+memory:
+  squad: ./_memory/memories.md
+  runs: ./_memory/runs.md

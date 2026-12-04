@@ -1,0 +1,64 @@
+squad_code: "marketing-techsat"
+purpose: "Criar templates e ações de marketing para atingir novos clientes e reativar clientes antigos da TechSAT"
+domain: "content"
+
+company:
+  name: "TechSAT"
+  tone: "Técnico, confiável, orientado a segurança e eficiência operacional"
+  products: "Rastreamento de frotas, monitoramento e telemetria — parceiro Autotrac. RS e SC, 8 bases de atendimento."
+
+language: "Português (Brasil)"
+
+context:
+  audience: "Novos clientes em potencial (gestores de frota, donos de transportadoras, empresas com frota) + clientes inativos a reativar"
+  platforms: "WhatsApp, Email, LinkedIn, Instagram"
+  tone: "Consultivo e educativo — perguntas retóricas que revelam o problema, dados que constroem autoridade"
+
+tools_needed:
+  - "canva"
+  - "template-designer"
+  - "blotato"
+  - "instagram-publisher"
+  - "resend"
+
+investigation:
+  enabled: true
+  type: "competitor_websites"
+  profiles:
+    - url: "https://go.connectedfleet.michelin.com/pt-br/lp-brasil/pfro-gestao-da-sua-frota-sascar"
+      platform: "website"
+      brand: "SASCAR / Michelin"
+      key_patterns:
+        - "Dados numéricos: 15% menos combustível, 20% menos ociosidade, 90% acidentes por erro humano"
+        - "Prova social: +30 mil clientes satisfeitos"
+        - "CTA único: Solicite um orçamento"
+        - "Tom profissional + urgência moderada"
+        - "Credibilidade por associação: marca Michelin"
+    - url: "https://infleet.com.br/copiloto-inteligente/"
+      platform: "website"
+      brand: "inFleet"
+      key_patterns:
+        - "Perguntas retóricas: 'Você sabe qual veículo está com menor custo-benefício?'"
+        - "CTA de baixo atrito: Teste grátis (repetido ~30x)"
+        - "Métricas de resultado: +20% produtividade, +25% economia combustível, -40% manutenção"
+        - "Urgência suave: resposta em até 2 horas úteis"
+        - "Google Reviews 4.8 como prova social"
+    - url: "https://www.omnilink.com.br/"
+      platform: "website"
+      brand: "Omnilink"
+      key_patterns:
+        - "Fear + dados: 2 cargas roubadas por hora, 90% dos roubos usam jammer"
+        - "Autoridade: 25+ anos, DHL, FedEx, BRF como clientes"
+        - "Posicionamento premium: tecnologia que as maiores operações do Brasil usam"
+        - "Tom técnico com urgência: 'quem não age primeiro pode ser a próxima vítima'"
+
+  competitive_opportunity: >
+    Nenhum concorrente combina dados de impacto + tom consultivo + proximidade regional (RS/SC).
+    TechSAT pode se diferenciar sendo a escolha consultiva e próxima do gestor de frota local.
+
+target_formats:
+  - "whatsapp-broadcast"
+  - "email-sales"
+  - "linkedin-post"
+  - "instagram-feed"
+  - "instagram-stories"

@@ -1,0 +1,8 @@
+id,name,title,icon,execution,path
+raul-radar,Raul Radar,Pesquisador de Notícias,📰,subagent,agents/squads/conteudo-techsat-talentmind/raul-radar.agent.md
+leandro-links,Leandro Links,Criador de Conteúdo LinkedIn,💼,inline,agents/squads/conteudo-techsat-talentmind/leandro-links.agent.md
+isabela-impacto,Isabela Impacto,Criadora de Conteúdo Instagram,📸,subagent,agents/squads/conteudo-techsat-talentmind/isabela-impacto.agent.md
+melissa-mensagem,Melissa Mensagem,Criadora de WhatsApp Broadcast,📱,subagent,agents/squads/conteudo-techsat-talentmind/melissa-mensagem.agent.md
+davi-digital,Davi Digital,Designer Visual de Carrosséis,🎨,subagent,agents/squads/conteudo-techsat-talentmind/davi-digital.agent.md
+cintia-criterio,Cíntia Critério,Revisora de Qualidade,✅,inline,agents/squads/conteudo-techsat-talentmind/cintia-criterio.agent.md
+paulo-palco,Paulo Palco,Publisher Multi-Plataforma,🚀,subagent,agents/squads/conteudo-techsat-talentmind/paulo-palco.agent.md

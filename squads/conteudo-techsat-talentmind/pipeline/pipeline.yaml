@@ -1,0 +1,65 @@
+pipeline:
+  squad: conteudo-techsat-talentmind
+  name: "Pipeline de Produção de Conteúdo"
+  type: news-based
+
+  checkpoints:
+    - step-01-research-focus
+    - step-03-select-news
+    - step-05-select-angle
+    - step-09-approve-content
+    - step-11-approve-visuals
+    - step-13-final-approval
+
+  steps:
+    - step: 1
+      file: steps/step-01-research-focus.md
+      type: checkpoint
+    - step: 2
+      file: steps/step-02-raul-radar-research.md
+      type: agent
+      agent: raul-radar
+    - step: 3
+      file: steps/step-03-select-news.md
+      type: checkpoint
+    - step: 4
+      file: steps/step-04-leandro-links-angles.md
+      type: agent
+      agent: leandro-links
+    - step: 5
+      file: steps/step-05-select-angle.md
+      type: checkpoint
+    - step: 6
+      file: steps/step-06-leandro-links-linkedin.md
+      type: agent
+      agent: leandro-links
+    - step: 7
+      file: steps/step-07-isabela-impacto-instagram.md
+      type: agent
+      agent: isabela-impacto
+    - step: 8
+      file: steps/step-08-melissa-mensagem-whatsapp.md
+      type: agent
+      agent: melissa-mensagem
+    - step: 9
+      file: steps/step-09-approve-content.md
+      type: checkpoint
+    - step: 10
+      file: steps/step-10-davi-digital-visuals.md
+      type: agent
+      agent: davi-digital
+    - step: 11
+      file: steps/step-11-approve-visuals.md
+      type: checkpoint
+    - step: 12
+      file: steps/step-12-cintia-criterio-review.md
+      type: agent
+      agent: cintia-criterio
+      on_reject: 6
+    - step: 13
+      file: steps/step-13-final-approval.md
+      type: checkpoint
+    - step: 14
+      file: steps/step-14-paulo-palco-publish.md
+      type: agent
+      agent: paulo-palco

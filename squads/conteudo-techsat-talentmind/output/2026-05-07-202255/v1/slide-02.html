@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>TalentMind — Slide 02 — Problema</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Barlow+Condensed:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 1080px;
+  height: 1440px;
+  overflow: hidden;
+  background: #050505;
+  font-family: 'Barlow Condensed', 'Inter', sans-serif;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.022) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slide-wrapper {
+  position: relative;
+  width: 1080px;
+  height: 1440px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 44px 60px 0;
+}
+
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+}
+
+.logo-dot {
+  width: 14px;
+  height: 14px;
+  background: #00FF41;
+  box-shadow: 0 0 8px #00FF41;
+  flex-shrink: 0;
+}
+
+.status-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #1E1E1E;
+  background: #111111;
+  padding: 10px 20px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #666666;
+  text-transform: uppercase;
+}
+
+.status-blink {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00FF41;
+  box-shadow: 0 0 6px #00FF41;
+}
+
+/* ── DIVIDERS ── */
+.divider-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, #00E5FF55 40%, #00E5FF88 50%, #00E5FF55 60%, transparent 95%);
+  margin: 32px 60px 0;
+}
+
+.divider-thin {
+  height: 1px;
+  background: #1E1E1E;
+  margin: 0 60px;
+}
+
+/* ── LABEL TAG ── */
+.label-tag {
+  padding: 40px 60px 0;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #00E5FF;
+  text-transform: uppercase;
+}
+
+/* ── HEADLINE SECTION ── */
+.headline-section {
+  padding: 32px 60px 0;
+}
+
+.headline {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.headline-white {
+  display: block;
+  font-size: 46px;
+  color: #FFFFFF;
+  letter-spacing: 0.01em;
+}
+
+.headline-cyan {
+  display: block;
+  font-size: 46px;
+  color: #00E5FF;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 30px rgba(0,229,255,0.25);
+  margin-top: 6px;
+}
+
+/* ── BODY TEXT ── */
+.body-text {
+  padding: 28px 60px 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: #888888;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+/* ── LEI CARD ── */
+.lei-card {
+  margin: 36px 60px 0;
+  background: #111111;
+  border: 1px solid #1E1E1E;
+  border-left: 3px solid #00E5FF;
+  padding: 0;
+  overflow: hidden;
+}
+
+.lei-card-header {
+  background: #0D0D0D;
+  border-bottom: 1px solid #1E1E1E;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lei-card-header-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+}
+
+.lei-card-items {
+  padding: 8px 0;
+}
+
+.lei-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 32px;
+  border-bottom: 1px solid #1A1A1A;
+}
+
+.lei-item:last-child {
+  border-bottom: none;
+}
+
+.lei-bullet {
+  width: 8px;
+  height: 8px;
+  background: #00E5FF;
+  flex-shrink: 0;
+  margin-top: 14px;
+}
+
+.lei-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 34px;
+  font-weight: 500;
+  color: #CCCCCC;
+  line-height: 1.35;
+}
+
+.lei-text .accent {
+  color: #00E5FF;
+  font-weight: 700;
+}
+
+.lei-text .warn {
+  color: #FFB800;
+  font-weight: 700;
+}
+
+/* ── FOOTER ── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 60px 40px;
+  border-top: 1px solid #1E1E1E;
+  margin-top: auto;
+}
+
+.footer-link {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #00E5FF;
+  letter-spacing: 0.1em;
+}
+
+.footer-handle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  color: #666666;
+  letter-spacing: 0.1em;
+}
+</style>
+</head>
+<body>
+<div class="slide-wrapper">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="logo-mark">
+      <div class="logo-dot"></div>
+      TALENTMIND
+    </div>
+    <div class="status-chip">
+      <div class="status-blink"></div>
+      ONLINE
+    </div>
+  </div>
+
+  <div class="divider-glow"></div>
+
+  <!-- LABEL TAG -->
+  <div class="label-tag">● PORTARIA MTE Nº 1.419/2024</div>
+
+  <!-- HEADLINE -->
+  <div class="headline-section">
+    <h2 class="headline">
+      <span class="headline-white">A NR-1 EXIGE MAPEAMENTO CONTÍNUO</span>
+      <span class="headline-white">DE RISCOS PSICOSSOCIAIS.</span>
+      <span class="headline-cyan">PESQUISA DE CLIMA ANUAL NÃO CONTA.</span>
+    </h2>
+  </div>
+
+  <div class="divider-thin" style="margin-top: 32px;"></div>
+
+  <!-- BODY TEXT -->
+  <div class="body-text">
+    A Portaria MTE nº 1.419/2024 determina que todas as empresas com CLT incluam burnout, assédio e sobrecarga no PGR — com identificação individualizada por equipe e evidências documentadas de que foram gerenciados. Não é preenchimento de formulário. É processo contínuo.
+  </div>
+
+  <!-- LEI CARD -->
+  <div class="lei-card">
+    <div class="lei-card-header">
+      <div class="logo-dot" style="width:10px;height:10px;"></div>
+      <span class="lei-card-header-text">O QUE A LEI EXIGE</span>
+    </div>
+    <div class="lei-card-items">
+      <div class="lei-item">
+        <div class="lei-bullet"></div>
+        <span class="lei-text"><span class="accent">Identificação individualizada por equipe</span> — não empresa inteira</span>
+      </div>
+      <div class="lei-item">
+        <div class="lei-bullet"></div>
+        <span class="lei-text"><span class="accent">Evidências documentadas</span> de gestão ativa dos riscos</span>
+      </div>
+      <div class="lei-item">
+        <div class="lei-bullet"></div>
+        <span class="lei-text">Empresa sem isso sujeita a <span class="warn">autuação imediata</span> a partir de 26/05</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-link">talentmind.com.br</span>
+    <span class="footer-handle">@talentmind</span>
+  </div>
+
+</div>
+</body>
+</html>

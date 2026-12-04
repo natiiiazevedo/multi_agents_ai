@@ -1,0 +1,54 @@
+squad:
+  code: conteudo-techsat-talentmind
+  name: "Produção de Conteúdo TechSAT + TalentMind"
+  description: "Squad news-based que pesquisa tendências do setor, gera ângulos e produz conteúdo adaptado para LinkedIn, Instagram Feed, Instagram Reels e WhatsApp para as duas marcas do grupo."
+  icon: "📣"
+  version: "1.0.0"
+  language: "Português (Brasil)"
+  type: content
+
+companies:
+  - name: TechSAT
+    site: https://techsat.com.br/
+    sector: "Tecnologia / Rastreamento de Frotas / Telemetria"
+    tone: "Técnico/operacional — focado em eficiência, segurança e dados em tempo real"
+  - name: TalentMind
+    site: https://talentmind.com.br/
+    sector: "HRTech / People Analytics"
+    tone: "Estratégico/inspiracional — focado em dados científicos e decisões de alto impacto"
+
+skills:
+  - web_search
+  - web_fetch
+  - image-creator
+  - image-ai-generator
+  - template-designer
+  - instagram-publisher
+  - blotato
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+  - pipeline/data/tone-of-voice.md
+
+pipeline:
+  entry: pipeline/pipeline.yaml
+
+agents:
+  - id: raul-radar
+    file: agents/squads/conteudo-techsat-talentmind/raul-radar.agent.md
+  - id: leandro-links
+    file: agents/squads/conteudo-techsat-talentmind/leandro-links.agent.md
+  - id: isabela-impacto
+    file: agents/squads/conteudo-techsat-talentmind/isabela-impacto.agent.md
+  - id: melissa-mensagem
+    file: agents/squads/conteudo-techsat-talentmind/melissa-mensagem.agent.md
+  - id: davi-digital
+    file: agents/squads/conteudo-techsat-talentmind/davi-digital.agent.md
+  - id: cintia-criterio
+    file: agents/squads/conteudo-techsat-talentmind/cintia-criterio.agent.md
+  - id: paulo-palco
+    file: agents/squads/conteudo-techsat-talentmind/paulo-palco.agent.md

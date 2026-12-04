@@ -1,0 +1,58 @@
+pipeline:
+  squad: marketing-techsat
+  name: "Pipeline de Marketing TechSAT"
+  type: standard
+
+  checkpoints:
+    - step-01-briefing-campanha
+    - step-03-select-angle
+    - step-08-approve-content
+    - step-10-final-approval
+
+  steps:
+    - step: 1
+      file: steps/step-01-briefing-campanha.md
+      type: checkpoint
+
+    - step: 2
+      file: steps/step-02-sandro-strategia.md
+      type: agent
+      agent: sandro-strategia
+
+    - step: 3
+      file: steps/step-03-select-angle.md
+      type: checkpoint
+
+    - step: 4
+      file: steps/step-04-eduardo-envelope.md
+      type: agent
+      agent: eduardo-envelope
+
+    - step: 5
+      file: steps/step-05-wanda-wireless.md
+      type: agent
+      agent: wanda-wireless
+
+    - step: 6
+      file: steps/step-06-lucas-lideranca.md
+      type: agent
+      agent: lucas-lideranca
+
+    - step: 7
+      file: steps/step-07-ingrid-imagens.md
+      type: agent
+      agent: ingrid-imagens
+
+    - step: 8
+      file: steps/step-08-approve-content.md
+      type: checkpoint
+
+    - step: 9
+      file: steps/step-09-renata-revisao.md
+      type: agent
+      agent: renata-revisao
+      on_reject: 4
+
+    - step: 10
+      file: steps/step-10-final-approval.md
+      type: checkpoint

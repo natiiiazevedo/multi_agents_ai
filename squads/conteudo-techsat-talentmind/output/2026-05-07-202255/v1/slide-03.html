@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>TalentMind — Slide 03 — Solução</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Barlow+Condensed:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 1080px;
+  height: 1440px;
+  overflow: hidden;
+  background: #050505;
+  font-family: 'Barlow Condensed', 'Inter', sans-serif;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.022) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slide-wrapper {
+  position: relative;
+  width: 1080px;
+  height: 1440px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 60px 0;
+}
+
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+}
+
+.logo-dot {
+  width: 14px;
+  height: 14px;
+  background: #00FF41;
+  box-shadow: 0 0 8px #00FF41;
+  flex-shrink: 0;
+}
+
+.status-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #1E1E1E;
+  background: #111111;
+  padding: 10px 20px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #666666;
+  text-transform: uppercase;
+}
+
+.status-blink {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00FF41;
+  box-shadow: 0 0 6px #00FF41;
+}
+
+/* ── DIVIDERS ── */
+.divider-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, #00E5FF55 40%, #00E5FF88 50%, #00E5FF55 60%, transparent 95%);
+  margin: 28px 60px 0;
+}
+
+.divider-thin {
+  height: 1px;
+  background: #1E1E1E;
+  margin: 0 60px;
+}
+
+/* ── LABEL TAG ── */
+.label-tag {
+  padding: 32px 60px 0;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #00E5FF;
+  text-transform: uppercase;
+}
+
+/* ── HEADLINE ── */
+.headline-section {
+  padding: 24px 60px 0;
+}
+
+.headline {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.08;
+}
+
+.headline-white {
+  display: block;
+  font-size: 40px;
+  color: #FFFFFF;
+  letter-spacing: 0.01em;
+}
+
+.headline-cyan {
+  display: block;
+  font-size: 40px;
+  color: #00E5FF;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 24px rgba(0,229,255,0.3);
+}
+
+/* ── BODY TEXT ── */
+.body-text {
+  padding: 20px 60px 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #888888;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* ── 2x2 GRID ── */
+.cockpit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 60px 0;
+}
+
+.cockpit-card {
+  background: #111111;
+  border: 1px solid #1E1E1E;
+  border-top: 2px solid #1E1E1E;
+  padding: 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.cockpit-card:nth-child(odd) {
+  border-top-color: #00E5FF;
+}
+
+.cockpit-card:nth-child(even) {
+  border-top-color: #FFB800;
+}
+
+.card-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.card-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFB800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+}
+
+.card-desc {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #888888;
+  line-height: 1.35;
+}
+
+/* ── BANNER INFERIOR ── */
+.banner-bottom {
+  margin: 20px 60px 0;
+  background: #0D0D0D;
+  border: 1px solid #00E5FF33;
+  border-left: 3px solid #00E5FF;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #00E5FF;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(0,229,255,0.4);
+}
+
+/* ── FOOTER ── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 60px 36px;
+  border-top: 1px solid #1E1E1E;
+  margin-top: auto;
+}
+
+.footer-link {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #00E5FF;
+  letter-spacing: 0.1em;
+}
+
+.footer-handle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  color: #666666;
+  letter-spacing: 0.1em;
+}
+</style>
+</head>
+<body>
+<div class="slide-wrapper">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="logo-mark">
+      <div class="logo-dot"></div>
+      TALENTMIND
+    </div>
+    <div class="status-chip">
+      <div class="status-blink"></div>
+      ONLINE
+    </div>
+  </div>
+
+  <div class="divider-glow"></div>
+
+  <!-- LABEL TAG -->
+  <div class="label-tag">● PLATAFORMA TALENTMIND</div>
+
+  <!-- HEADLINE -->
+  <div class="headline-section">
+    <h2 class="headline">
+      <span class="headline-white">É EXATAMENTE ISSO QUE A TALENTMIND FAZ —</span>
+      <span class="headline-cyan">INTELIGÊNCIA COMPORTAMENTAL E COGNITIVA</span>
+      <span class="headline-white">SOBRE SUAS PESSOAS, EM TEMPO REAL.</span>
+    </h2>
+  </div>
+
+  <div class="divider-thin" style="margin-top: 24px;"></div>
+
+  <!-- BODY TEXT -->
+  <div class="body-text">
+    Mapeamos riscos psicossociais por equipe, identificamos padrões antes que virem passivo e geramos evidências documentadas para o PGR que a fiscalização aceita.
+  </div>
+
+  <!-- 2x2 COCKPIT GRID -->
+  <div class="cockpit-grid">
+    <div class="cockpit-card">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">DADOS COMPORTAMENTAIS E COGNITIVOS</div>
+      <div class="card-desc">Mapeamento científico por equipe, em tempo real</div>
+    </div>
+    <div class="cockpit-card">
+      <div class="card-icon">📋</div>
+      <div class="card-title">PGR COM EVIDÊNCIAS DOCUMENTADAS</div>
+      <div class="card-desc">Formato aceito pela fiscalização do MTE</div>
+    </div>
+    <div class="cockpit-card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">DETECÇÃO PRECOCE DE RISCOS</div>
+      <div class="card-desc">Burnout, assédio e sobrecarga antes de virar passivo</div>
+    </div>
+    <div class="cockpit-card">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">DECISÕES BASEADAS EM CIÊNCIA</div>
+      <div class="card-desc">Não em intuição — dados reais sobre pessoas reais</div>
+    </div>
+  </div>
+
+  <!-- BANNER INFERIOR -->
+  <div class="banner-bottom">
+    <span class="banner-text">HUMAN INTELLIGENCE FOR STRATEGIC DECISIONS</span>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-link">talentmind.com.br</span>
+    <span class="footer-handle">@talentmind</span>
+  </div>
+
+</div>
+</body>
+</html>

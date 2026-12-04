@@ -1,0 +1,3 @@
+id,name,title,icon,execution,path
+fabio-fluxo,Fábio Fluxo,Integrador de Dados,🔄,subagent,agents/squads/lovable-whatsapp-bridge/fabio-fluxo.agent.md
+vera-validadora,Vera Validadora,Validadora de Payload,✅,inline,agents/squads/lovable-whatsapp-bridge/vera-validadora.agent.md

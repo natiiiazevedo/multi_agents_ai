@@ -1,0 +1,7 @@
+id,name,title,icon,path,execution
+sandro-strategia,Sandro Stratégia,Estrategista de Campanha,📊,agents/squads/marketing-techsat/sandro-strategia.agent.md,inline
+eduardo-envelope,Eduardo Envelope,Copywriter de Email,✉️,agents/squads/marketing-techsat/eduardo-envelope.agent.md,subagent
+wanda-wireless,Wanda Wireless,Redatora de WhatsApp,💬,agents/squads/marketing-techsat/wanda-wireless.agent.md,subagent
+lucas-lideranca,Lucas Liderança,Criador de LinkedIn,💼,agents/squads/marketing-techsat/lucas-lideranca.agent.md,subagent
+ingrid-imagens,Ingrid Imagens,Criadora de Instagram,📸,agents/squads/marketing-techsat/ingrid-imagens.agent.md,subagent
+renata-revisao,Renata Revisão,Revisora de Qualidade,✅,agents/squads/marketing-techsat/renata-revisao.agent.md,inline

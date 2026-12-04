@@ -1,0 +1,22 @@
+{
+  "squad": "marketing-techsat",
+  "status": "completed",
+  "step": { "current": 10, "total": 10, "label": "Concluído" },
+  "agents": [
+    { "id": "sandro-strategia", "name": "Sandro Stratégia", "icon": "📊", "status": "done", "desk": { "col": 1, "row": 1 } },
+    { "id": "eduardo-envelope", "name": "Eduardo Envelope", "icon": "✉️", "status": "done", "desk": { "col": 2, "row": 1 } },
+    { "id": "wanda-wireless", "name": "Wanda Wireless", "icon": "💬", "status": "done", "desk": { "col": 3, "row": 1 } },
+    { "id": "lucas-lideranca", "name": "Lucas Liderança", "icon": "💼", "status": "done", "desk": { "col": 1, "row": 2 } },
+    { "id": "ingrid-imagens", "name": "Ingrid Imagens", "icon": "📸", "status": "done", "desk": { "col": 2, "row": 2 } },
+    { "id": "renata-revisao", "name": "Renata Revisão", "icon": "✅", "status": "done", "desk": { "col": 3, "row": 2 } }
+  ],
+  "handoff": {
+    "from": "renata-revisao",
+    "to": "checkpoint-10",
+    "message": "Campanha aprovada com score médio 9.2/10.",
+    "completedAt": "2026-06-09T15:47:00Z"
+  },
+  "startedAt": "2026-06-09T15:30:45Z",
+  "completedAt": "2026-06-09T15:47:30Z",
+  "updatedAt": "2026-06-09T15:47:30Z"
+}

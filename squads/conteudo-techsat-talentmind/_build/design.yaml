@@ -1,0 +1,205 @@
+# Design output — gerado pela fase de Design
+# Input: discovery.yaml + research + company.md
+
+squad:
+  code: "conteudo-techsat-talentmind"
+  name: "Produção de Conteúdo TechSAT + TalentMind"
+  description: "Squad news-based que pesquisa tendências do setor, gera ângulos e produz conteúdo para LinkedIn, Instagram e WhatsApp para as duas marcas do grupo."
+
+agents:
+  - id: raul-radar
+    name: "Raul Radar"
+    title: "Pesquisador de Notícias"
+    icon: "📰"
+    execution: subagent
+    role_summary: "Encontra e classifica as notícias mais relevantes para as áreas de rastreamento de frotas (TechSAT) e RH/people analytics (TalentMind)."
+    skills: [web_search, web_fetch]
+    tasks:
+      - name: find-and-rank-news
+        file: tasks/find-and-rank-news.md
+        description: "Pesquisa e classifica as notícias mais relevantes por relevância e potencial de engajamento"
+
+  - id: leandro-links
+    name: "Leandro Links"
+    title: "Criador de Conteúdo LinkedIn"
+    icon: "💼"
+    execution: inline
+    role_summary: "Gera ângulos de conteúdo a partir da notícia selecionada e cria posts e artigos para LinkedIn adaptados ao tom B2B de cada marca."
+    skills: []
+    tasks:
+      - name: generate-angles
+        file: tasks/generate-angles.md
+        description: "Gera 5 ângulos emocionais/narrativos distintos a partir da notícia selecionada"
+      - name: create-linkedin-post
+        file: tasks/create-linkedin-post.md
+        description: "Cria o post LinkedIn completo baseado no ângulo aprovado"
+
+  - id: isabela-impacto
+    name: "Isabela Impacto"
+    title: "Criadora de Conteúdo Instagram"
+    icon: "📸"
+    execution: subagent
+    role_summary: "Cria a estrutura de slides do carrossel Instagram Feed e o roteiro completo do Reel, adaptados ao ângulo selecionado e à marca correta."
+    skills: []
+    tasks:
+      - name: create-instagram-feed
+        file: tasks/create-instagram-feed.md
+        description: "Cria estrutura completa de slides do carrossel Instagram com headline, texto de suporte e legenda"
+      - name: create-instagram-reels
+        file: tasks/create-instagram-reels.md
+        description: "Cria roteiro completo do Reel com hook, desenvolvimento e CTA"
+
+  - id: melissa-mensagem
+    name: "Melissa Mensagem"
+    title: "Criadora de WhatsApp Broadcast"
+    icon: "📱"
+    execution: subagent
+    role_summary: "Cria mensagens de broadcast para WhatsApp no tom conversacional e direto, com valor claro e baixo atrito para o leitor."
+    skills: []
+    tasks:
+      - name: create-whatsapp-broadcast
+        file: tasks/create-whatsapp-broadcast.md
+        description: "Cria mensagem de broadcast WhatsApp com saudação personalizada, gancho de valor e CTA único"
+
+  - id: davi-digital
+    name: "Davi Digital"
+    title: "Designer Visual de Carrosséis"
+    icon: "🎨"
+    execution: subagent
+    role_summary: "Cria os arquivos HTML/CSS auto-contidos para cada slide do carrossel Instagram, seguindo o sistema de design da marca."
+    skills: [image-creator]
+    tasks:
+      - name: create-visuals
+        file: tasks/create-visuals.md
+        description: "Gera os arquivos HTML/CSS de cada slide do carrossel e os renderiza como imagem via Playwright"
+
+  - id: cintia-criterio
+    name: "Cíntia Critério"
+    title: "Revisora de Qualidade"
+    icon: "✅"
+    execution: inline
+    role_summary: "Avalia todos os conteúdos produzidos (LinkedIn, Instagram, WhatsApp, visuais) contra critérios objetivos e emite veredicto APROVADO/REJEITADO."
+    skills: []
+
+  - id: paulo-palco
+    name: "Paulo Palco"
+    title: "Publisher Multi-Plataforma"
+    icon: "🚀"
+    execution: subagent
+    role_summary: "Publica o conteúdo aprovado nas plataformas selecionadas (Instagram via instagram-publisher, LinkedIn via blotato)."
+    skills: [instagram-publisher, blotato]
+    tasks:
+      - name: publish
+        file: tasks/publish.md
+        description: "Valida, executa dry-run e publica o conteúdo aprovado nas plataformas configuradas"
+
+pipeline:
+  - step: 1
+    name: "research-focus"
+    type: checkpoint
+    output_file: squads/conteudo-techsat-talentmind/output/research-focus.md
+  - step: 2
+    name: "raul-radar-research"
+    type: agent
+    agent: raul-radar
+    execution: subagent
+    input_file: squads/conteudo-techsat-talentmind/output/research-focus.md
+    output_file: squads/conteudo-techsat-talentmind/output/research-brief-run.md
+    model_tier: powerful
+  - step: 3
+    name: "select-news"
+    type: checkpoint
+  - step: 4
+    name: "leandro-links-angles"
+    type: agent
+    agent: leandro-links
+    execution: inline
+    output_file: squads/conteudo-techsat-talentmind/output/angles.md
+  - step: 5
+    name: "select-angle"
+    type: checkpoint
+  - step: 6
+    name: "leandro-links-linkedin"
+    type: agent
+    agent: leandro-links
+    execution: subagent
+    format: linkedin-post
+    output_file: squads/conteudo-techsat-talentmind/output/linkedin-content.md
+    model_tier: powerful
+  - step: 7
+    name: "isabela-impacto-instagram"
+    type: agent
+    agent: isabela-impacto
+    execution: subagent
+    format: instagram-feed
+    output_file: squads/conteudo-techsat-talentmind/output/instagram-content.md
+    model_tier: powerful
+  - step: 8
+    name: "melissa-mensagem-whatsapp"
+    type: agent
+    agent: melissa-mensagem
+    execution: subagent
+    format: whatsapp-broadcast
+    output_file: squads/conteudo-techsat-talentmind/output/whatsapp-content.md
+    model_tier: powerful
+  - step: 9
+    name: "approve-content"
+    type: checkpoint
+  - step: 10
+    name: "davi-digital-visuals"
+    type: agent
+    agent: davi-digital
+    execution: subagent
+    input_file: squads/conteudo-techsat-talentmind/output/instagram-content.md
+    output_file: squads/conteudo-techsat-talentmind/output/visuals-report.md
+    model_tier: powerful
+  - step: 11
+    name: "approve-visuals"
+    type: checkpoint
+  - step: 12
+    name: "cintia-criterio-review"
+    type: agent
+    agent: cintia-criterio
+    execution: inline
+    output_file: squads/conteudo-techsat-talentmind/output/review-report.md
+    on_reject: 6
+  - step: 13
+    name: "final-approval"
+    type: checkpoint
+  - step: 14
+    name: "paulo-palco-publish"
+    type: agent
+    agent: paulo-palco
+    execution: subagent
+    model_tier: powerful
+
+investigation:
+  enriched: false
+
+skills_installed:
+  - web_search
+  - web_fetch
+  - image-creator
+  - image-ai-generator
+  - template-designer
+  - instagram-publisher
+  - blotato
+
+formats_selected:
+  - linkedin-post
+  - instagram-feed
+  - instagram-reels
+  - whatsapp-broadcast
+
+best_practices_consulted:
+  - copywriting.md
+  - researching.md
+  - review.md
+  - image-design.md
+  - social-networks-publishing.md
+  - linkedin-post.md
+  - instagram-feed.md
+  - instagram-reels.md
+  - whatsapp-broadcast.md
+
+template_selection: skipped

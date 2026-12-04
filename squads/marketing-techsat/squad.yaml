@@ -1,0 +1,50 @@
+squad:
+  code: marketing-techsat
+  name: "Marketing TechSAT — Captação e Reativação"
+  description: "Squad de criação de templates e ações de marketing para atingir novos clientes e reativar clientes antigos da TechSAT, cobrindo WhatsApp, Email, LinkedIn e Instagram."
+  icon: "📣"
+  version: "1.0.0"
+  language: "Português (Brasil)"
+  type: content
+
+company:
+  name: TechSAT
+  site: https://techsat.com.br/
+  sector: "Tecnologia / Rastreamento de Frotas / Telemetria / IoT"
+  tone: "Consultivo e educativo — perguntas retóricas que revelam o problema, dados que constroem autoridade"
+  differentiator: "Proximidade regional RS/SC, parceiro Autotrac desde 2006, 8 bases de atendimento, suporte consultivo"
+
+skills:
+  - web_search
+  - web_fetch
+  - canva
+  - template-designer
+  - image-creator
+  - instagram-publisher
+  - blotato
+  - resend
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+  - pipeline/data/tone-of-voice.md
+
+pipeline:
+  entry: pipeline/pipeline.yaml
+
+agents:
+  - id: sandro-strategia
+    file: agents/squads/marketing-techsat/sandro-strategia.agent.md
+  - id: eduardo-envelope
+    file: agents/squads/marketing-techsat/eduardo-envelope.agent.md
+  - id: wanda-wireless
+    file: agents/squads/marketing-techsat/wanda-wireless.agent.md
+  - id: lucas-lideranca
+    file: agents/squads/marketing-techsat/lucas-lideranca.agent.md
+  - id: ingrid-imagens
+    file: agents/squads/marketing-techsat/ingrid-imagens.agent.md
+  - id: renata-revisao
+    file: agents/squads/marketing-techsat/renata-revisao.agent.md

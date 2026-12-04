@@ -1,0 +1,141 @@
+squad_code: "marketing-techsat"
+squad_name: "Marketing TechSAT — Captação e Reativação"
+built_at: "2026-06-09"
+version: "1.0.0"
+
+agents:
+  - id: sandro-strategia
+    name: "Sandro Stratégia"
+    title: "Estrategista de Campanha"
+    execution: inline
+    tasks:
+      - create-campaign-brief
+    outputs:
+      - campaign-strategy.md
+
+  - id: eduardo-envelope
+    name: "Eduardo Envelope"
+    title: "Copywriter de Email"
+    execution: subagent
+    tasks:
+      - create-email
+    outputs:
+      - email-content.md
+
+  - id: wanda-wireless
+    name: "Wanda Wireless"
+    title: "Redatora de WhatsApp"
+    execution: subagent
+    tasks:
+      - create-whatsapp
+    outputs:
+      - whatsapp-content.md
+
+  - id: lucas-lideranca
+    name: "Lucas Liderança"
+    title: "Criador de LinkedIn"
+    execution: subagent
+    tasks:
+      - create-linkedin
+    outputs:
+      - linkedin-content.md
+
+  - id: ingrid-imagens
+    name: "Ingrid Imagens"
+    title: "Criadora de Instagram"
+    execution: subagent
+    tasks:
+      - create-instagram-feed
+      - create-instagram-stories
+    outputs:
+      - instagram-content.md
+
+  - id: renata-revisao
+    name: "Renata Revisão"
+    title: "Revisora de Qualidade"
+    execution: inline
+    tasks:
+      - review-all-content
+    outputs:
+      - review-report.md
+
+pipeline:
+  steps:
+    - step: "01"
+      type: checkpoint
+      title: "Briefing de Campanha"
+      output: briefing.md
+
+    - step: "02"
+      type: agent
+      agent: sandro-strategia
+      execution: inline
+      input: [briefing.md, research-brief.md, domain-framework.md, tone-of-voice.md]
+      output: campaign-strategy.md
+
+    - step: "03"
+      type: checkpoint
+      title: "Escolha do Ângulo"
+      output: angle-selection.md
+
+    - step: "04"
+      type: agent
+      agent: eduardo-envelope
+      execution: subagent
+      input: [campaign-strategy.md, angle-selection.md, tone-of-voice.md, research-brief.md]
+      output: email-content.md
+
+    - step: "05"
+      type: agent
+      agent: wanda-wireless
+      execution: subagent
+      input: [campaign-strategy.md, angle-selection.md, tone-of-voice.md, research-brief.md]
+      output: whatsapp-content.md
+
+    - step: "06"
+      type: agent
+      agent: lucas-lideranca
+      execution: subagent
+      input: [campaign-strategy.md, angle-selection.md, tone-of-voice.md, research-brief.md]
+      output: linkedin-content.md
+
+    - step: "07"
+      type: agent
+      agent: ingrid-imagens
+      execution: subagent
+      input: [campaign-strategy.md, angle-selection.md, tone-of-voice.md, research-brief.md]
+      output: instagram-content.md
+
+    - step: "08"
+      type: checkpoint
+      title: "Aprovação de Conteúdo"
+
+    - step: "09"
+      type: agent
+      agent: renata-revisao
+      execution: inline
+      input: [campaign-strategy.md, angle-selection.md, email-content.md, whatsapp-content.md, linkedin-content.md, instagram-content.md, quality-criteria.md]
+      output: review-report.md
+      on_reject: "04"
+
+    - step: "10"
+      type: checkpoint
+      title: "Aprovação Final"
+
+data_files:
+  - research-brief.md
+  - domain-framework.md
+  - quality-criteria.md
+  - output-examples.md
+  - anti-patterns.md
+  - tone-of-voice.md
+
+channels:
+  - whatsapp
+  - email
+  - linkedin
+  - instagram
+
+objective: "captacao_e_reativacao"
+domain: "content"
+language: "Português (Brasil)"

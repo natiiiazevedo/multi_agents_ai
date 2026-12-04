@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+dashboard/node_modules/
+dashboard/test-results/
+.env
+.env.*
+!.env.example
+_opensquad/_browser_profile/
+**/_browser_profile/
+.playwright-mcp/
+_opensquad/logs/
+portal/server/data/threads/*.json
+portal/server/data/tasks.json
+portal/server/data/uploads/
+*.tsbuildinfo
+portal/server/dist/

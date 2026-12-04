@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>TalentMind — Slide 04 — CTA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Barlow+Condensed:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 1080px;
+  height: 1440px;
+  overflow: hidden;
+  background: #050505;
+  font-family: 'Barlow Condensed', 'Inter', sans-serif;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.022) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glow accent from bottom — ciano dominante */
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 400px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(0,229,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slide-wrapper {
+  position: relative;
+  width: 1080px;
+  height: 1440px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 44px 60px 0;
+}
+
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+}
+
+.logo-dot {
+  width: 14px;
+  height: 14px;
+  background: #00FF41;
+  box-shadow: 0 0 8px #00FF41;
+  flex-shrink: 0;
+}
+
+.status-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #1E1E1E;
+  background: #111111;
+  padding: 10px 20px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #666666;
+  text-transform: uppercase;
+}
+
+.status-blink {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00FF41;
+  box-shadow: 0 0 6px #00FF41;
+}
+
+/* ── DIVIDERS ── */
+.divider-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, #00E5FF55 40%, #00E5FF88 50%, #00E5FF55 60%, transparent 95%);
+  margin: 32px 60px 0;
+}
+
+.divider-thin {
+  height: 1px;
+  background: #1E1E1E;
+  margin: 0 60px;
+}
+
+/* ── LABEL TAG ── */
+.label-tag {
+  padding: 40px 60px 0;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #FFB800;
+  text-transform: uppercase;
+}
+
+/* ── HERO COUNTDOWN ── */
+.hero-section {
+  padding: 28px 60px 0;
+}
+
+.hero-days {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 200px;
+  color: #00E5FF;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 80px rgba(0,229,255,0.45), 0 0 160px rgba(0,229,255,0.15);
+  display: block;
+}
+
+.hero-sub {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 50px;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  display: block;
+  margin-top: 10px;
+}
+
+/* ── CTA CARD ── */
+.cta-card {
+  margin: 44px 60px 0;
+  background: #111111;
+  border: 1px solid #00E5FF44;
+  border-top: 2px solid #00E5FF;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cta-card-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: #666666;
+  text-transform: uppercase;
+}
+
+.cta-url {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  color: #00E5FF;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 20px rgba(0,229,255,0.3);
+}
+
+.cta-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px;
+  font-weight: 500;
+  color: #CCCCCC;
+  line-height: 1.35;
+}
+
+.deadline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,184,0,0.1);
+  border: 1px solid rgba(255,184,0,0.4);
+  padding: 12px 20px;
+  width: fit-content;
+}
+
+.deadline-dot {
+  width: 8px;
+  height: 8px;
+  background: #FFB800;
+  box-shadow: 0 0 6px #FFB800;
+  flex-shrink: 0;
+}
+
+.deadline-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFB800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── LOGO CENTRAL ── */
+.logo-central {
+  margin: 36px 60px 0;
+  background: #0A0A0A;
+  border: 1px solid #1E1E1E;
+  padding: 40px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-central-name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.logo-central-dot {
+  width: 16px;
+  height: 16px;
+  background: #00FF41;
+  box-shadow: 0 0 8px #00FF41;
+}
+
+.logo-central-tagline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* ── FONTES CARD ── */
+.fontes-card {
+  margin: 28px 60px 0;
+  background: #0D0D0D;
+  border: 1px solid #1A1A1A;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fontes-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #444444;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fontes-sep {
+  width: 1px;
+  height: 28px;
+  background: #1E1E1E;
+  flex-shrink: 0;
+}
+
+.fontes-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  color: #444444;
+  letter-spacing: 0.04em;
+}
+
+/* ── FOOTER ── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 60px 40px;
+  border-top: 1px solid #1E1E1E;
+  margin-top: auto;
+}
+
+.footer-link {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #00E5FF;
+  letter-spacing: 0.1em;
+}
+
+.footer-handle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  color: #666666;
+  letter-spacing: 0.1em;
+}
+</style>
+</head>
+<body>
+<div class="slide-wrapper">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="logo-mark">
+      <div class="logo-dot"></div>
+      TALENTMIND
+    </div>
+    <div class="status-chip">
+      <div class="status-blink"></div>
+      ONLINE
+    </div>
+  </div>
+
+  <div class="divider-glow"></div>
+
+  <!-- LABEL TAG -->
+  <div class="label-tag">● AÇÃO IMEDIATA NECESSÁRIA</div>
+
+  <!-- HERO COUNTDOWN -->
+  <div class="hero-section">
+    <span class="hero-days">19 DIAS</span>
+    <span class="hero-sub">PARA ESCOLHER O LADO CERTO<br>DA FISCALIZAÇÃO.</span>
+  </div>
+
+  <div class="divider-thin" style="margin-top: 32px;"></div>
+
+  <!-- CTA CARD -->
+  <div class="cta-card">
+    <span class="cta-card-label">● PRÓXIMO PASSO</span>
+    <span class="cta-url">talentmind.com.br</span>
+    <span class="cta-text">Solicite um diagnóstico psicossocial antes de 26 de maio.</span>
+    <div class="deadline-badge">
+      <div class="deadline-dot"></div>
+      <span class="deadline-text">26/05/2026 — Prazo final NR-1 punitivo</span>
+    </div>
+  </div>
+
+  <!-- LOGO CENTRAL -->
+  <div class="logo-central">
+    <div class="logo-central-name">
+      <div class="logo-central-dot"></div>
+      TALENTMIND
+    </div>
+    <span class="logo-central-tagline">Human Intelligence for Strategic Decisions</span>
+  </div>
+
+  <!-- FONTES CARD -->
+  <div class="fontes-card">
+    <span class="fontes-label">FONTES</span>
+    <div class="fontes-sep"></div>
+    <span class="fontes-text">Portaria MTE nº 1.419/2024 | Agência Gov | FECAP/FEA-USP</span>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-link">talentmind.com.br</span>
+    <span class="footer-handle">@talentmind</span>
+  </div>
+
+</div>
+</body>
+</html>

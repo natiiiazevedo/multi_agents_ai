@@ -1,0 +1,45 @@
+name: "Lovable ↔ WhatsApp Bridge Pipeline"
+squad: "lovable-whatsapp-bridge"
+version: "1.0.0"
+
+steps:
+  - step: 1
+    name: "configurar-fluxo"
+    type: checkpoint
+    file: ./steps/step-01-configurar-fluxo.md
+
+  - step: 2
+    name: "ler-e-transformar"
+    type: agent
+    agent: fabio-fluxo
+    execution: subagent
+    file: ./steps/step-02-ler-e-transformar.md
+
+  - step: 3
+    name: "validar-payload"
+    type: agent
+    agent: vera-validadora
+    execution: inline
+    file: ./steps/step-03-validar-payload.md
+
+  - step: 4
+    name: "confirmar-execucao"
+    type: checkpoint
+    file: ./steps/step-04-confirmar-execucao.md
+
+  - step: 5
+    name: "executar-integracao"
+    type: agent
+    agent: fabio-fluxo
+    execution: inline
+    file: ./steps/step-05-executar-integracao.md
+
+checkpoints:
+  - step: 1
+    name: "configurar-fluxo"
+  - step: 4
+    name: "confirmar-execucao"
+
+on_reject:
+  step: 3
+  return_to: 1
